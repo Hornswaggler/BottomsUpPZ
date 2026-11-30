@@ -40,8 +40,32 @@ local function handleDrinkUrge()
   print("Handling Urge")
   local player = getPlayer()
   if not player or player:isDead() then return end
+
+
+
   local dailyConsumptionTarget = BU.cmd.getModDataValue(player, "dailyConsumptionTarget")
-  BU.cmd.updateDailyConsumptionRemaining(player, dailyConsumptionTarget / 24)
+  BU.cmd.updateDailyConsumptionRemaining(player, dailyConsumptionTarget / 12)
+
+
+
+
+  local consumptionRemaining = tonumber(BU.cmd.getModDataValue(player, "dailyConsumptionRemaining")) or 0
+  
+  ---@type number
+  local dailyPercentage = (consumptionRemaining) / dailyConsumptionTarget
+  local stressDelta = dailyPercentage > 1 and 1 or dailyPercentage < -1 and -1 or dailyPercentage
+
+  -- todo only do this if the player has the trait?
+
+  print("Stress Delta: " .. tostring(stressDelta))
+  player:getStats():add(CharacterStat.STRESS, stressDelta *.25  )
+
+
+  print("consumption Remaining" .. tostring(consumptionRemaining) .. " Stress")
+  -- if consumptionRemaining > 0 then
+  --   player:getStats():add(CharacterStat.STRESS, -100)
+  -- end
+
 end
 
 return handleDrinkUrge

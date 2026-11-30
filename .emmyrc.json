@@ -4,6 +4,9 @@
         "library": ["C:\\projects\\Umbrella-unstable\\library"],
         "workspaceRoots": [
             "src/Contents/mods/**/**/media/lua"
+        ],
+        "ignoreDir": [
+            "build"
         ]
     }
 }
