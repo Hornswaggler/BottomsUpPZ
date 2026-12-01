@@ -1,6 +1,7 @@
 local checkForAlcoholPoisoning = require("functions/BUCheckForAlcoholPoisoning")
 local performVomit = require("functions/BUPerformVomit")
 local increaseNausea = require("functions/BUIncreaseNausea")
+local handleDrinkUrge = require("functions/BUHandleDrinkUrge")
 
 Events.EveryTenMinutes.Add(function()
   local player = getPlayer()
@@ -16,8 +17,12 @@ Events.EveryTenMinutes.Add(function()
 
 end)
 
-
 if isMultiplayer() then return end
+
+---Handle player's urge to drink
+Events.EveryHours.Add(function()
+    handleDrinkUrge(getPlayer())
+end)
 
 Events.EveryTenMinutes.Add(function() 
   local player = getPlayer()
