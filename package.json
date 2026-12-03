@@ -1,6 +1,6 @@
 {
   "name": "Bottoms Up",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "devDependencies": {
     "sync-directory": "^6.0.6",
     "dotenv": "18.0.10"
