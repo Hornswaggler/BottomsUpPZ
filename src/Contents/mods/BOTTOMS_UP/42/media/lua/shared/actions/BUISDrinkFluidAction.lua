@@ -16,6 +16,7 @@ baseFluidAction.InitBUDrinkAction = function(drinkFluidAction)
 
   if drinkFluidAction.item:isFluidContainer() then
     local fluidContainer =  drinkFluidAction.item:getFluidContainer()
+    -- todo fix this so that all alcohol is taken into account
     if fluidContainer:getPrimaryFluid():isCategory(FluidCategory.Alcoholic) then
       drinkFluidAction.buIsAlcoholicDrink = true
       local alcoholPercentage = fluidContainer:getProperties():getAlcohol()
@@ -26,6 +27,7 @@ baseFluidAction.InitBUDrinkAction = function(drinkFluidAction)
   end
 end
 
+-- todo: Add PCALLS!!!!
 ---@param drinkFluidAction ISDrinkFluidAction
 ---@param delta number
 baseFluidAction.onPlayerConsumedAlcohol = function(drinkFluidAction, delta)

@@ -3,43 +3,32 @@
 ---@param player IsoPlayer
 ---@return boolean
 local function checkForAlcoholPoisoning(player)
-  -- local player = getPlayer()
-  -- if not player or player:isDead() then return end
-
-  -- BU.syncAnimStates(player:getOnlineID(), player)
-
   local stats = player:getStats()
   local drunkenness = stats:get(CharacterStat.INTOXICATION)
   if not drunkenness then return false end
 
-  print("Drunkenness: " .. tostring(drunkenness))
-  -- local isLostInTheSauce = false
+  print(player:getUsername() .. " Drunkenness: " .. tostring(drunkenness))
 
   if drunkenness >= BU.cfg.ALCOHOL_POISONING_THRESHOLD then
-    -- if isServer() then
-    -- isLostInTheSauce = true
-      -- BU.Commands.setModDataValue(player, "isLostInTheSauce", true)
-    -- end
-    -- print("Alcohol poisoning detected!")
-    local severity = (drunkenness - BU.cfg.ALCOHOL_POISONING_THRESHOLD) / 15.0
+    --tolerance? 5?
+    -- 5 * 85 = 425
 
-    local damageAmount = 3.0 + (severity * 7.0)
-    -- local currentHealth = bodyDamage:getOverallBodyHealth()
+    -- 0.1 * 85 = 8.5
 
-    -- local bodyDamage = player:getBodyDamage()
-    player:Say("I don't feel so good...")
+    -- local tolerance = BU.cmd.getModDataValue(player, "tolerance") or 0
+    -- local alcoholPoisoningThreshold = tolerance * BU.cfg.ALCOHOL_POISONING_THRESHOLD
+    -- print("Player tolerance: " .. tostring(tolerance) .. " Player: " .. tostring(player:getUsername()) .. " Alcohol Poisoning Threshold: " .. tostring(alcoholPoisoningThreshold))
+    -- print("Config threshold: " .. tostring(BU.cfg.ALCOHOL_POISONING_THRESHOLD))
+    -- print("Player health: " .. tostring(player:getBodyDamage():getOverallBodyHealth()))
+    -- print("last time user had drink CAP:" .. tostring(BU.cmd.getModDataValue(player, "lastDrinkTimestamp")))
 
-    -- if isClient() then
-    -- ISTimedActionQueue.add(BUTimedActionVomit:new(player))
-    -- end
-
-    print("last time user had drink CAP:" .. tostring(BU.cmd.getModDataValue(player, "lastDrinkTimestamp")))
+    -- bodyDamage:getOverallBodyHealth()
     -- bodyDamage:ReduceGeneralHealth(damageAmount)
+    -- local bodyDamage = player:getBodyDamage()
   end
 
+  -- todo alter output weighted by tolerance
   return drunkenness >= BU.cfg.ALCOHOL_POISONING_THRESHOLD
-
-  -- BU.Commands.setModDataValue(player, "isLostInTheSauce", isLostInTheSauce)
 end
 
 -- Events.EveryTenMinutes.Add(checkForAlcoholPoisoning)
